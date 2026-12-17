@@ -23,6 +23,24 @@
     document.body.removeAttribute('style');
   }
 
+  /* ikon tab browser memakai logo halaman */
+  function icon(src) {
+    if (!/^https:\/\//i.test(src || '')) return;
+    var l = document.querySelector('link[rel="icon"]');
+    if (!l) { l = document.createElement('link'); l.rel = 'icon'; document.head.appendChild(l); }
+    l.href = src;
+  }
+
+  /* tombol masuk panel admin di bagian bawah halaman */
+  function adminLink(api) {
+    if (!api || api.indexOf('https://script.google.com/') !== 0) return;
+    var a = document.createElement('a');
+    a.className = 'lh-admin'; a.href = api + '?admin'; a.textContent = '\u2699\uFE0F Admin'; a.rel = 'nofollow';
+    a.style.cssText = 'display:block;width:max-content;margin:18px auto 0;padding:10px 20px;border:1px solid var(--lh-line);' +
+      'border-radius:99px;color:var(--lh-sub);font-size:12px;font-weight:700;text-decoration:none';
+    (root.querySelector('.lh-wrap') || root).appendChild(a);
+  }
+
   function show(site) {
     if (!site || site.v !== 1 || !site.pages || site.published === shown) return;
     shown = site.published;
@@ -32,11 +50,13 @@
     var now = Date.now();
     var links = entry.links.filter(function (l) { return !l.endMs || l.endMs > now; });
     document.title = entry.page.title || 'Link Hub';
+    icon(entry.page.avatar);
     lhRender(root, entry.page, links, {
       fullpage: true,
       shareUrl: entry.page.shortlink || location.href,
       onClick: function (l) { send(site, { t: 'click', id: l.id }); }
     });
+    adminLink(site.api);
     if (!viewed) { viewed = true; send(site, { t: 'view', s: s }); }
   }
 
