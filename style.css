@@ -1,5 +1,5 @@
-/* Link Hub 2.0 - tampilan halaman publik (3 template). Dipakai oleh Apps Script dan GitHub Pages. */
-.lh{--lh-radius:16px;--lh-big:24px;position:relative;box-sizing:border-box;min-height:100%;overflow:hidden;
+/* Link Hub 2.1 - tampilan halaman publik (3 template). Dipakai oleh Apps Script dan GitHub Pages. */
+.lh{--lh-radius:16px;--lh-big:24px;--lh-av:96px;position:relative;box-sizing:border-box;min-height:100%;overflow:hidden;
   background:var(--lh-bg);color:var(--lh-text);font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
   -webkit-font-smoothing:antialiased;line-height:1.4;text-align:left}
 .lh *,.lh *::before,.lh *::after{box-sizing:border-box}
@@ -8,9 +8,9 @@
 .lh-wrap{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:0 20px 32px}
 
 /* ---------- unsur bersama ---------- */
-.lh-avatar{width:96px;height:96px;border-radius:50%;display:block;object-fit:cover;background:var(--lh-surface);margin:0 auto}
-.lh-initial{display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:var(--lh-surface-brand)}
-.lh-logo{display:block;width:auto;height:auto;max-width:min(260px,80%);max-height:96px;object-fit:contain;margin:0 auto;
+.lh-avatar{width:var(--lh-av);height:var(--lh-av);border-radius:50%;display:block;object-fit:cover;background:var(--lh-surface);margin:0 auto}
+.lh-initial{display:flex;align-items:center;justify-content:center;font-size:calc(var(--lh-av)*.31);font-weight:800;color:var(--lh-surface-brand)}
+.lh-logo{display:block;width:auto;height:auto;max-width:min(260px,80%);max-height:var(--lh-av);object-fit:contain;margin:0 auto;
   background:#fff;padding:12px 16px;border-radius:18px;box-shadow:0 6px 20px rgba(0,0,0,.14)}
 .lh-title{margin:6px 0 4px;font-size:24px;font-weight:800;line-height:1.22;overflow-wrap:anywhere}
 .lh-bio{margin:0;font-size:14px;line-height:1.55;color:var(--lh-sub);white-space:pre-line;overflow-wrap:anywhere}
@@ -60,20 +60,20 @@
 
 /* ---------- template A: Korporat ---------- */
 .lh-t-a .lh-cover{position:relative;height:160px;overflow:hidden;background:var(--lh-cover)}
-.lh-t-a .lh-cover::before{content:'';position:absolute;top:0;bottom:0;left:-56px;right:0;
+.lh-t-a .lh-cv-bawaan::before{content:'';position:absolute;top:0;bottom:0;left:-56px;right:0;
   background:repeating-linear-gradient(90deg,transparent 0 34px,rgba(255,255,255,.07) 34px 56px);animation:lhSlide 4s linear infinite}
 .lh-t-a .lh-cover::after{content:'';position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--lh-accent2)}
-.lh-t-a .lh-profile{margin-top:-58px;text-align:center}
-.lh-ring{position:relative;width:112px;height:112px;margin:0 auto}
+.lh-t-a .lh-profile{margin-top:calc(-10px - var(--lh-av)/2);text-align:center}
+.lh-ring{position:relative;width:calc(var(--lh-av) + 16px);height:calc(var(--lh-av) + 16px);margin:0 auto}
 .lh-ring>svg{position:absolute;left:0;top:0;color:var(--lh-accent2);animation:lhSpin 14s linear infinite}
 .lh-ring .lh-avatar{position:absolute;left:8px;top:8px;margin:0}
-.lh-ring.lh-wide{width:auto;height:auto;min-height:112px;display:flex;align-items:center;justify-content:center}
+.lh-ring.lh-wide{width:auto;height:auto;min-height:calc(var(--lh-av) + 16px);display:flex;align-items:center;justify-content:center}
 .lh-ring.lh-wide>svg{display:none}
 
 /* ---------- template B: Malam ---------- */
 .lh-t-b .lh-wrap{padding-top:52px}
 .lh-t-b .lh-profile{text-align:center}
-.lh-halo{position:relative;width:96px;height:96px;margin:0 auto}
+.lh-halo{position:relative;width:var(--lh-av);height:var(--lh-av);margin:0 auto}
 .lh-halo .lh-avatar{position:relative}
 .lh-halo .lh-initial{background:var(--lh-accent);color:var(--lh-accent-fg)}
 .lh-pulse{position:absolute;inset:0;border-radius:50%;border:1px solid var(--lh-accent);opacity:0;animation:lhPulse 3s ease-out infinite}
@@ -100,9 +100,9 @@
 .lh-t-c .lh-profile>div:not(.lh-mark){flex:1;min-width:0}
 .lh-t-c .lh-title{margin:0 0 4px;font-size:22px;font-weight:700}
 .lh-mark{flex:0 0 auto}
-.lh-t-c .lh-avatar{width:68px;height:68px;border-radius:min(var(--lh-big),22px);margin:0}
-.lh-t-c .lh-initial{background:var(--lh-text);color:var(--lh-ink);font-size:22px}
-.lh-t-c .lh-logo{max-width:132px;max-height:68px;padding:8px 10px}
+.lh-t-c .lh-avatar{border-radius:min(var(--lh-big),22px);margin:0}
+.lh-t-c .lh-initial{background:var(--lh-text);color:var(--lh-ink)}
+.lh-t-c .lh-logo{max-width:calc(var(--lh-av)*1.95);padding:8px 10px}
 .lh-t-c .lh-share{position:static;flex:0 0 44px}
 .lh-t-c .lh-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .lh-t-c .lh-list>*{grid-column:span 2}
@@ -128,6 +128,39 @@
 .lh-t-c .lh-social{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
 .lh-t-c .lh-soc{width:auto;height:60px;border-radius:min(var(--lh-big),20px)}
 
+/* ---------- bentuk dan ukuran logo ---------- */
+.lh-sz-kecil{--lh-av:72px}.lh-sz-besar{--lh-av:128px}
+.lh.lh-t-c{--lh-av:68px}.lh.lh-t-c.lh-sz-kecil{--lh-av:54px}.lh.lh-t-c.lh-sz-besar{--lh-av:92px}
+.lh-sz-kecil .lh-logo{max-width:min(200px,70%)}.lh-sz-besar .lh-logo{max-width:min(340px,90%)}
+.lh.lh-shape-bulat .lh-avatar{border-radius:50%}
+.lh.lh-shape-kotak .lh-avatar,.lh.lh-shape-kotak .lh-pulse{border-radius:22%}
+.lh-shape-kotak .lh-ring>svg{display:none}
+
+/* ---------- latar atas ---------- */
+.lh-cover.lh-cv-warna,.lh-cover.lh-cv-pola,.lh-cover.lh-cv-gambar{position:relative;overflow:hidden;background-color:var(--lh-cover)}
+.lh-t-a .lh-cv-gambar{height:180px}
+.lh-cv-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lh-cv-veil{position:absolute;inset:0}
+.lh-t-b .lh-cover{height:160px;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.lh-t-b.lh-has-cover .lh-wrap{padding-top:0}
+.lh-t-b.lh-has-cover .lh-profile{margin-top:calc(-6px - var(--lh-av)/2)}
+.lh-t-c .lh-cover{height:140px;margin-top:16px;border-radius:var(--lh-big)}
+.lh-t-c.lh-has-cover .lh-profile{padding-top:16px}
+.lh-pat{position:absolute;pointer-events:none;left:-64px;right:0;top:-64px;bottom:0}
+.lh-pat-garis{background:repeating-linear-gradient(90deg,transparent 0 40px,currentColor 40px 64px);animation:lhSlide64 4.5s linear infinite}
+.lh-pat-titik{background:radial-gradient(currentColor 4px,transparent 5px) 0 0/32px 32px;animation:lhSlideXY 3s linear infinite}
+.lh-pat-kotak{background:linear-gradient(currentColor 2px,transparent 2px) 0 0/32px 32px,linear-gradient(90deg,currentColor 2px,transparent 2px) 0 0/32px 32px;animation:lhSlideXY 3.5s linear infinite}
+.lh-pat-gelombang{background:
+    radial-gradient(circle at 50% 100%,transparent 18px,currentColor 19px 22px,transparent 23px) 0 0/64px 32px,
+    radial-gradient(circle at 50% 0,transparent 18px,currentColor 19px 22px,transparent 23px) 32px 32px/64px 32px;
+  animation:lhSlide64 6s linear infinite}
+
+/* ---------- banner promo ---------- */
+.lh-banner{display:block;margin-top:18px;border-radius:min(var(--lh-big),20px);overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.14);transition:transform .18s ease}
+.lh-banner img{display:block;width:100%;height:auto;max-height:240px;object-fit:cover}
+a.lh-banner:hover{transform:translateY(-3px)}
+a.lh-banner:focus-visible{outline:3px solid var(--lh-brand);outline-offset:3px}
+
 /* ---------- efek saat kursor diarahkan ---------- */
 .lh-h-angkat .lh-btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.18);filter:brightness(1.04)}
 .lh-h-besar .lh-btn:hover{transform:scale(1.04);box-shadow:0 10px 24px rgba(0,0,0,.2);filter:brightness(1.04)}
@@ -151,6 +184,8 @@
 @keyframes lhRight{from{opacity:0;transform:translateX(40px)}}
 @keyframes lhPop{0%{opacity:0;transform:scale(.8) rotate(-2deg)}70%{opacity:1;transform:scale(1.03)}100%{opacity:1;transform:none}}
 @keyframes lhSlide{to{transform:translateX(56px)}}
+@keyframes lhSlide64{to{transform:translateX(64px)}}
+@keyframes lhSlideXY{to{transform:translate(32px,32px)}}
 @keyframes lhSpin{to{transform:rotate(360deg)}}
 @keyframes lhShine{to{left:140%}}
 @keyframes lhShineF{0%,60%{transform:translateX(-160%) skewX(-18deg)}100%{transform:translateX(760%) skewX(-18deg)}}
